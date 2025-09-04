@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-deploy
+  labels:
+    app: prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: prod
+  template:
+    metadata:
+      labels:
+        app: prod
+    spec:
+      containers:
+      - name: prod
+        image: hashicorp/http-echo:0.2.3
+        args:
+        - "-text=Product Service Connected to DB"
+        ports:
+        - containerPort: 5678
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "500Mi"
+
+
